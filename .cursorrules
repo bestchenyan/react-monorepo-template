@@ -1,0 +1,38 @@
+# Commit Message
+
+Source Control「Generate Commit Message」与 AI 生成提交信息时，必须遵守本仓库 Commitlint 规范（`internal/tooling/commitlint-config/index.mjs`）。提交前会由 `.vite-hooks/commit-msg` 自动校验。
+
+## Format
+
+```text
+<type>(<scope>): <subject>
+```
+
+- Write `subject` in Chinese (proper nouns like Vite+/ESLint allowed)
+- Entire header must be <= 100 characters
+- Do not end subject with `.` or `。`
+- Do not start subject with an uppercase English letter (no Sentence-case)
+- `type` is required; `scope` is optional but must be from the allowlist when present
+
+## type
+
+`feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`, `chore`, `revert`
+
+## scope
+
+`web`, `shared`, `config`, `tooling`, `deps`
+
+## Good
+
+```text
+feat(web): 增加首页计数示例
+refactor(shared): 抽离通用问候函数
+chore(tooling): 调整质量检查脚本
+docs(config): 更新本地开发配置
+```
+
+## Bad
+
+```text
+feat: Initialize Agent platform frontend monorepo with Vite+ and Commitlint.
+```

@@ -1,0 +1,14 @@
+{
+  "name": "@repo/commitlint-config",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "dependencies": {
+    "@commitlint/config-conventional": "catalog:"
+  },
+  "peerDependencies": {
+    "@commitlint/cli": ">=19"
+  }
+}

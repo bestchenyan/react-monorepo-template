@@ -1,0 +1,34 @@
+{
+  "name": "react-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ready": "vp check --fix && vp run -r build",
+    "dev": "vp run web#dev",
+    "dev:web": "vp run web#dev",
+    "preview:web": "vp run web#preview",
+    "check": "vp run web#check && vp run shared#check",
+    "test": "vp run shared#test",
+    "build": "vp run shared#build && vp run web#build",
+    "commitlint": "vp exec commitlint",
+    "prepare": "vp config"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "catalog:",
+    "@repo/commitlint-config": "workspace:*",
+    "@repo/vite-plus-config": "workspace:*",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.17.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
